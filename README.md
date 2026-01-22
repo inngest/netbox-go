@@ -1,0 +1,3 @@
+# Netbox Go client
+
+WIP
