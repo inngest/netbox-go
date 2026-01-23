@@ -1,3 +1,11 @@
+.PHONY: up
+up:
+	docker-compose up -d
+
+.PHONY: down
+down:
+	docker-compose stop
+
 # NetBox configuration - override these with environment variables if needed
 # Usage: NETBOX_URL=https://netbox.example.com NETBOX_TOKEN=yourtoken make generate-netbox-client
 NETBOX_URL ?= http://localhost:8000
