@@ -30,7 +30,23 @@ generate: ## Generate Go client from NetBox OpenAPI spec
 	@echo "Copying codegen configuration..."
 	@cp codegen.tpl.yml $(VERSION)/codegen.yml
 	@echo "✓ Configuration copied to $(VERSION)/codegen.yml"
+	@echo "Initializing Go module for $(VERSION)..."
+	@cd $(VERSION) && go mod init netbox
+	@echo "✓ Go module initialized"
 	@echo "Generating Go client for $(VERSION)..."
 	@cd $(VERSION) && oapi-codegen -config codegen.yml openapi.json
 	@echo "✓ Client generated at $(VERSION)/netbox.go"
+	@echo "Fixing nil constant issues..."
+	@sed -i.bak '/= <nil>$$/d' $(VERSION)/netbox.go
+	@rm -f $(VERSION)/netbox.go.bak
+	@echo "✓ Fixed nil constants"
+	@echo "Fetching dependencies..."
+	@cd $(VERSION) && go mod tidy
+	@echo "✓ Dependencies fetched"
+	@echo "Formatting code..."
+	@gofmt -w $(VERSION)/netbox.go
+	@echo "✓ Code formatted"
+	@echo "Fixing imports..."
+	@goimports -w $(VERSION)/netbox.go
+	@echo "✓ Imports fixed"
 	@echo "✅ NetBox $(VERSION) client generated successfully!"
