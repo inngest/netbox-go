@@ -34,6 +34,8 @@
             # tools
             docker-compose
             oapi-codegen
+            jq
+            yq
           ];
         };
       }
