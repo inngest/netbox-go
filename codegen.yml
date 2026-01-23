@@ -1,0 +1,11 @@
+package: netbox
+generate:
+  models: true
+  client: true
+  embedded-spec: false
+output-options:
+  skip-prune: true
+  skip-fmt: true
+compatibility:
+  always-prefix-enum-values: true
+output: client.go
